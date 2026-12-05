@@ -12,8 +12,6 @@ services:
       - ${APP_DATA_DIR}/data:/root/.local/share/opencode
     environment:
       - TZ=${TZ}
-      - OPENCODE_SERVER_PASSWORD=${OPENCODE_SERVER_PASSWORD}
-      - OPENCODE_PASSWORD=${OPENCODE_SERVER_PASSWORD}
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
       - OPENAI_API_KEY=${OPENAI_API_KEY}
       - OPENCODE_API_KEY=${OPENCODE_API_KEY}

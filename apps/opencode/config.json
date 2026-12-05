@@ -8,18 +8,15 @@
   "description": "OpenCode - AI coding agent running as a headless server in a sandboxed container. Web UI and API on the app port; the agent can only touch the isolated workspace volume, never the host.",
   "tipi_version": 1,
   "version": "latest",
-  "categories": ["ai", "development"],
+  "categories": [
+    "ai",
+    "development"
+  ],
   "short_desc": "AI coding agent, sandboxed server",
   "author": "Anomaly",
   "source": "https://github.com/sst/opencode",
   "website": "https://opencode.ai",
   "form_fields": [
-    {
-      "type": "random",
-      "label": "Server password (protects the API and web UI).",
-      "min": 24,
-      "env_variable": "OPENCODE_SERVER_PASSWORD"
-    },
     {
       "type": "text",
       "label": "Anthropic API key (optional).",
@@ -36,7 +33,10 @@
       "env_variable": "OPENCODE_API_KEY"
     }
   ],
-  "supported_architectures": ["arm64", "amd64"],
+  "supported_architectures": [
+    "arm64",
+    "amd64"
+  ],
   "created_at": 1765000000000,
   "updated_at": 1765000000000,
   "$schema": "../app-info-schema.json"

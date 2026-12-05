@@ -5,20 +5,18 @@
       "image": "ghcr.io/anomalyco/opencode:latest",
       "isMain": true,
       "internalPort": 4096,
-      "command": ["serve", "--hostname", "0.0.0.0", "--port", "4096"],
+      "command": [
+        "serve",
+        "--hostname",
+        "0.0.0.0",
+        "--port",
+        "4096"
+      ],
       "workingDir": "/workspace",
       "environment": [
         {
           "key": "TZ",
           "value": "${TZ}"
-        },
-        {
-          "key": "OPENCODE_SERVER_PASSWORD",
-          "value": "${OPENCODE_SERVER_PASSWORD}"
-        },
-        {
-          "key": "OPENCODE_PASSWORD",
-          "value": "${OPENCODE_SERVER_PASSWORD}"
         },
         {
           "key": "ANTHROPIC_API_KEY",
