@@ -1,0 +1,25 @@
+services:
+  opencode:
+    image: ghcr.io/sst/opencode:latest
+    container_name: opencode
+    restart: unless-stopped
+    working_dir: /workspace
+    command: ["opencode", "serve", "--hostname", "0.0.0.0", "--port", "4096"]
+    ports:
+      - ${APP_PORT}:4096
+    volumes:
+      - ${APP_DATA_DIR}/workspace:/workspace
+      - ${APP_DATA_DIR}/data:/root/.local/share/opencode
+    environment:
+      - TZ=${TZ}
+      - OPENCODE_SERVER_PASSWORD=${OPENCODE_SERVER_PASSWORD}
+      - OPENCODE_PASSWORD=${OPENCODE_SERVER_PASSWORD}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENCODE_API_KEY=${OPENCODE_API_KEY}
+    networks:
+      - tipi_main_network
+    labels:
+      runtipi.managed: true
+networks:
+  - tipi_main_network
