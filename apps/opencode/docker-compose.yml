@@ -1,6 +1,6 @@
 services:
   opencode:
-    image: ghcr.io/anomalyco/opencode:latest
+    image: opencode-v2:latest
     container_name: opencode
     restart: unless-stopped
     working_dir: /workspace
