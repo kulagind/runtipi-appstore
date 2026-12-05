@@ -2,7 +2,7 @@
   "services": [
     {
       "name": "opencode",
-      "image": "ghcr.io/sst/opencode:latest",
+      "image": "ghcr.io/anomalyco/opencode:latest",
       "isMain": true,
       "internalPort": 4096,
       "command": ["opencode", "serve", "--hostname", "0.0.0.0", "--port", "4096"],
