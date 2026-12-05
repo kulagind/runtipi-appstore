@@ -44,7 +44,7 @@ services:
       traefik.http.routers.penpot-local.tls: true
       runtipi.managed: true
     environment:
-      - PENPOT_FLAGS=enable-registration enable-login-with-password
+      - PENPOT_FLAGS=enable-registration enable-login-with-password disable-email-verification disable-admin-console enable-prepl-server
 
   penpot-backend:
     image: penpotapp/backend:latest
@@ -58,7 +58,7 @@ services:
     networks:
       - tipi_main_network
     environment:
-      - PENPOT_FLAGS=enable-registration enable-login-with-password disable-email-verification
+      - PENPOT_FLAGS=enable-registration enable-login-with-password disable-email-verification disable-admin-console enable-prepl-server
       - PENPOT_SECRET_KEY=fcec494967c93e5cd7ea0b42d433ddf8788e1994c04a8f9fd50f4b7683103c7b
       - PENPOT_PUBLIC_URI=${APP_PROTOCOL:-http}://${APP_DOMAIN}:${APP_PORT}
       - PENPOT_DATABASE_URI=postgresql://penpot-postgres/penpot
