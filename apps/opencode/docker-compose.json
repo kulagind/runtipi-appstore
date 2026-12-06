@@ -33,6 +33,10 @@
         {
           "key": "OPENCODE_API_KEY",
           "value": "${OPENCODE_API_KEY}"
+        },
+        {
+          "key": "HA_TOKEN",
+          "value": "${HA_TOKEN}"
         }
       ],
       "volumes": [
@@ -51,6 +55,10 @@
         {
           "hostPath": "${APP_DATA_DIR}/local-bin",
           "containerPath": "/root/.local/bin"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/../homeassistant-1/data/config",
+          "containerPath": "/homeassistant/config"
         }
       ]
     }
