@@ -45,6 +45,10 @@
         {
           "hostPath": "${APP_DATA_DIR}/data/n1",
           "containerPath": "/opt/emqx/data"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/log",
+          "containerPath": "/opt/emqx/log"
         }
       ],
       "healthCheck": {
