@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "opencode",
   "description": "OpenCode - AI coding agent running as a headless server in a sandboxed container. Web UI and API on the app port; the agent can only touch the isolated workspace volume, never the host.",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "version": "latest",
   "categories": [
     "ai",
@@ -31,6 +31,11 @@
       "type": "text",
       "label": "OpenCode Zen API key (optional).",
       "env_variable": "OPENCODE_API_KEY"
+    },
+    {
+      "type": "text",
+      "label": "Home Assistant long-lived access token (optional, for smart home access).",
+      "env_variable": "HA_TOKEN"
     }
   ],
   "supported_architectures": [
