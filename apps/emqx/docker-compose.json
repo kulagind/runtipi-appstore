@@ -56,7 +56,12 @@
         "timeout": "25s",
         "retries": 5,
         "test": "/opt/emqx/bin/emqx ctl status"
-      }
+      },
+      "command": [
+        "sh",
+        "-c",
+        "exec /opt/emqx/bin/emqx foreground 2>&1 | tee /opt/emqx/log/console.log"
+      ]
     },
     {
       "name": "emqx-n2",

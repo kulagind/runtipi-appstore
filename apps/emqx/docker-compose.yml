@@ -3,6 +3,7 @@ services:
     image: emqx/emqx:6.3.3
     container_name: emqx
     hostname: emqx
+    command: ["sh", "-c", "exec /opt/emqx/bin/emqx foreground 2>&1 | tee /opt/emqx/log/console.log"]
     environment:
       - TZ=${TZ}
       - EMQX_NODE_NAME=emqx@emqx
