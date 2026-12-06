@@ -10,8 +10,11 @@ services:
     volumes:
       - ${APP_DATA_DIR}/workspace:/workspace
       - ${APP_DATA_DIR}/data:/root/.local/share/opencode
+      - ${APP_DATA_DIR}/config:/root/.config/opencode
+      - ${APP_DATA_DIR}/local-bin:/root/.local/bin
     environment:
       - TZ=${TZ}
+      - PATH=/root/.opencode/bin:/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
       - OPENAI_API_KEY=${OPENAI_API_KEY}
       - OPENCODE_API_KEY=${OPENCODE_API_KEY}

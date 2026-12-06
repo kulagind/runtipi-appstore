@@ -19,6 +19,10 @@
           "value": "${TZ}"
         },
         {
+          "key": "PATH",
+          "value": "/root/.opencode/bin:/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+        },
+        {
           "key": "ANTHROPIC_API_KEY",
           "value": "${ANTHROPIC_API_KEY}"
         },
@@ -39,6 +43,14 @@
         {
           "hostPath": "${APP_DATA_DIR}/data",
           "containerPath": "/root/.local/share/opencode"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/config",
+          "containerPath": "/root/.config/opencode"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/local-bin",
+          "containerPath": "/root/.local/bin"
         }
       ]
     }
