@@ -40,6 +40,10 @@
           "value": "enable-registration enable-login-with-password disable-email-verification disable-admin-console enable-prepl-server enable-mcp"
         },
         {
+          "key": "PENPOT_SECRET_KEY",
+          "value": "${PENPOT_SECRET_KEY}"
+        },
+        {
           "key": "PENPOT_PUBLIC_URI",
           "value": "${APP_PROTOCOL:-http}://${APP_DOMAIN}"
         },
@@ -93,7 +97,7 @@
         },
         {
           "key": "PENPOT_SECRET_KEY",
-          "value": "fcec494967c93e5cd7ea0b42d433ddf8788e1994c04a8f9fd50f4b7683103c7b"
+          "value": "${PENPOT_SECRET_KEY}"
         },
         {
           "key": "PENPOT_REDIS_URI",

@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "penpot",
   "description": "Penpot - The Open-Source design & prototyping platform.",
-  "tipi_version": 5,
+  "tipi_version": 6,
   "version": "latest",
   "categories": ["utilities"],
   "short_desc": "Open-Source design & prototyping platform.",
@@ -20,6 +20,12 @@
       "label": "Penpot postgres password.",
       "min": 32,
       "env_variable": "PENPOT_POSTGRES_PASSWORD"
+    },
+    {
+      "type": "random",
+      "label": "Penpot secret key (signs login sessions; must be the same for backend and exporter).",
+      "min": 64,
+      "env_variable": "PENPOT_SECRET_KEY"
     }
   ],
   "created_at": 1691943801422,
