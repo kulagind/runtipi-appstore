@@ -16,13 +16,13 @@ services:
       - ${APP_DATA_DIR}/mise/data:/root/.local/share/mise
       - ${APP_DATA_DIR}/mise/config:/root/.config/mise
       - ${APP_DATA_DIR}/mise/cache:/root/.cache/mise
-      - ${APP_DATA_DIR}/mise/mise-init.sh:/usr/local/bin/mise-init.sh:ro
       - ${APP_DATA_DIR}/../homeassistant-1/data/config:/homeassistant/config
       - ${APP_DATA_DIR}/../zigbee2mqtt/data:/workspace/home/zigbee2mqtt
       - ${APP_DATA_DIR}/../emqx/log:/workspace/home/emqx-log
       - ${APP_DATA_DIR}/../emqx/data:/workspace/home/emqx-data
     environment:
       - TZ=${TZ}
+      - OPENCODE_SERVER_PASSWORD=${OPENCODE_SERVER_PASSWORD}
       - PATH=/root/.opencode/bin:/root/.local/share/mise/shims:/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
       - OPENAI_API_KEY=${OPENAI_API_KEY}

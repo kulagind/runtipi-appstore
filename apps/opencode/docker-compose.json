@@ -23,6 +23,10 @@
           "value": "${TZ}"
         },
         {
+          "key": "OPENCODE_SERVER_PASSWORD",
+          "value": "${OPENCODE_SERVER_PASSWORD}"
+        },
+        {
           "key": "PATH",
           "value": "/root/.opencode/bin:/root/.local/share/mise/shims:/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
         },
@@ -83,11 +87,6 @@
         {
           "hostPath": "${APP_DATA_DIR}/mise/cache",
           "containerPath": "/root/.cache/mise"
-        },
-        {
-          "hostPath": "${APP_DATA_DIR}/mise/mise-init.sh",
-          "containerPath": "/usr/local/bin/mise-init.sh",
-          "readOnly": true
         },
         {
           "hostPath": "${APP_DATA_DIR}/../homeassistant-1/data/config",

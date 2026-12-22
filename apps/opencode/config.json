@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "opencode",
   "description": "OpenCode - AI coding agent running as a headless server in a sandboxed container. Web UI and API on the app port; the agent can only touch the isolated workspace volume, never the host.",
-  "tipi_version": 2,
+  "tipi_version": 3,
   "version": "latest",
   "categories": [
     "ai",
@@ -17,6 +17,12 @@
   "source": "https://github.com/sst/opencode",
   "website": "https://opencode.ai",
   "form_fields": [
+    {
+      "type": "random",
+      "label": "Server password (protects the API and web UI; clients pair with it).",
+      "min": 24,
+      "env_variable": "OPENCODE_SERVER_PASSWORD"
+    },
     {
       "type": "text",
       "label": "Anthropic API key (optional).",
