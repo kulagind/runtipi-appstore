@@ -8,10 +8,22 @@
       "environment": [
         {
           "key": "PENPOT_FLAGS",
-          "value": "enable-registration enable-login-with-password"
+          "value": "enable-registration enable-login-with-password disable-email-verification disable-admin-console enable-prepl-server enable-mcp"
+        },
+        {
+          "key": "PENPOT_MCP_URI",
+          "value": "http://penpot-mcp:4401"
+        },
+        {
+          "key": "PENPOT_MCP_URI_WS",
+          "value": "http://penpot-mcp:4402"
         }
       ],
-      "dependsOn": ["penpot-backend", "penpot-exporter"],
+      "dependsOn": [
+        "penpot-backend",
+        "penpot-exporter",
+        "penpot-mcp"
+      ],
       "volumes": [
         {
           "hostPath": "${APP_DATA_DIR}/data/assets",
@@ -25,7 +37,7 @@
       "environment": [
         {
           "key": "PENPOT_FLAGS",
-          "value": "enable-registration enable-login-with-password disable-email-verification"
+          "value": "enable-registration enable-login-with-password disable-email-verification disable-admin-console enable-prepl-server enable-mcp"
         },
         {
           "key": "PENPOT_PUBLIC_URI",
@@ -60,7 +72,10 @@
           "value": "false"
         }
       ],
-      "dependsOn": ["penpot-postgres", "penpot-redis"],
+      "dependsOn": [
+        "penpot-postgres",
+        "penpot-redis"
+      ],
       "volumes": [
         {
           "hostPath": "${APP_DATA_DIR}/data/assets",
@@ -77,8 +92,22 @@
           "value": "http://penpot"
         },
         {
+          "key": "PENPOT_SECRET_KEY",
+          "value": "fcec494967c93e5cd7ea0b42d433ddf8788e1994c04a8f9fd50f4b7683103c7b"
+        },
+        {
           "key": "PENPOT_REDIS_URI",
           "value": "redis://penpot-redis/0"
+        }
+      ]
+    },
+    {
+      "name": "penpot-mcp",
+      "image": "penpotapp/mcp:latest",
+      "environment": [
+        {
+          "key": "PENPOT_MCP_SERVER_HOST",
+          "value": "0.0.0.0"
         }
       ]
     },
