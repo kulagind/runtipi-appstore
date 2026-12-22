@@ -5,6 +5,10 @@
       "image": "opencode-v2:latest",
       "isMain": true,
       "internalPort": 4096,
+      "entrypoint": [
+        "sh",
+        "/usr/local/bin/mise-init.sh"
+      ],
       "command": [
         "serve",
         "--hostname",
@@ -20,7 +24,7 @@
         },
         {
           "key": "PATH",
-          "value": "/root/.opencode/bin:/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+          "value": "/root/.opencode/bin:/root/.local/share/mise/shims:/root/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
         },
         {
           "key": "ANTHROPIC_API_KEY",
@@ -37,6 +41,18 @@
         {
           "key": "HA_TOKEN",
           "value": "${HA_TOKEN}"
+        },
+        {
+          "key": "MISE_DATA_DIR",
+          "value": "/root/.local/share/mise"
+        },
+        {
+          "key": "MISE_CONFIG_DIR",
+          "value": "/root/.config/mise"
+        },
+        {
+          "key": "MISE_CACHE_DIR",
+          "value": "/root/.cache/mise"
         }
       ],
       "volumes": [
@@ -57,8 +73,37 @@
           "containerPath": "/root/.local/bin"
         },
         {
+          "hostPath": "${APP_DATA_DIR}/mise/data",
+          "containerPath": "/root/.local/share/mise"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/mise/config",
+          "containerPath": "/root/.config/mise"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/mise/cache",
+          "containerPath": "/root/.cache/mise"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/mise/mise-init.sh",
+          "containerPath": "/usr/local/bin/mise-init.sh",
+          "readOnly": true
+        },
+        {
           "hostPath": "${APP_DATA_DIR}/../homeassistant-1/data/config",
           "containerPath": "/homeassistant/config"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/../zigbee2mqtt/data",
+          "containerPath": "/workspace/home/zigbee2mqtt"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/../emqx/log",
+          "containerPath": "/workspace/home/emqx-log"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/../emqx/data",
+          "containerPath": "/workspace/home/emqx-data"
         }
       ]
     }
