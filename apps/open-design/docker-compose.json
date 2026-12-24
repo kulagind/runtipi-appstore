@@ -1,0 +1,59 @@
+{
+  "services": [
+    {
+      "name": "open-design",
+      "image": "ghcr.io/nexu-io/od:0.27.4",
+      "isMain": true,
+      "internalPort": 7456,
+      "environment": [
+        {
+          "key": "TZ",
+          "value": "${TZ}"
+        },
+        {
+          "key": "OD_BIND_HOST",
+          "value": "0.0.0.0"
+        },
+        {
+          "key": "OD_PORT",
+          "value": "7456"
+        },
+        {
+          "key": "OD_WEB_PORT",
+          "value": "${APP_PORT}"
+        },
+        {
+          "key": "OD_API_TOKEN",
+          "value": "${OPEN_DESIGN_API_TOKEN}"
+        },
+        {
+          "key": "OD_DISABLE_API_AUTH",
+          "value": "${OPEN_DESIGN_DISABLE_API_AUTH}"
+        },
+        {
+          "key": "OD_ALLOWED_ORIGINS",
+          "value": "${APP_PROTOCOL}://${APP_DOMAIN:-localhost},https://${APP_LOCAL_DOMAIN:-localhost},${OPEN_DESIGN_EXTRA_ORIGINS}"
+        },
+        {
+          "key": "OD_ALLOWED_INTERNAL_HOSTS",
+          "value": "${OD_ALLOWED_INTERNAL_HOSTS}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/data/od",
+          "containerPath": "/app/.od"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/data/tmp",
+          "containerPath": "/tmp"
+        }
+      ],
+      "readOnly": true,
+      "securityOpt": ["no-new-privileges:true"],
+      "capDrop": ["ALL"]
+    }
+  ],
+  "schemaVersion": 2,
+  "$schema": "https://schemas.runtipi.io/v2/dynamic-compose.json"
+}

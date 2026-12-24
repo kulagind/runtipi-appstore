@@ -1,0 +1,51 @@
+{
+  "$schema": "../app-info-schema.json",
+  "name": "Open Design",
+  "available": true,
+  "port": 7456,
+  "exposable": true,
+  "dynamic_config": true,
+  "id": "open-design",
+  "version": "0.27.4",
+  "tipi_version": 1,
+  "categories": ["ai", "utilities"],
+  "short_desc": "Collaborative AI design agent workspace",
+  "description": "Open Design - Local-first, open-source collaborative AI design agent workspace. Create prototypes, websites, apps, dashboards, presentations, images and motion videos with AI agents. Self-hosted daemon with web UI.",
+  "author": "Nexu",
+  "source": "https://github.com/nexu-io/open-design",
+  "website": "https://open-design.ai",
+  "form_fields": [
+    {
+      "type": "random",
+      "label": "API token. Auto-generated at install; it is the web UI sign-in password (username: open-design).",
+      "hint": "Open Design asks the browser to sign in when it is reached through RunTipi. The generated token is stored as OPEN_DESIGN_API_TOKEN in <runtipi>/app-data/<store>/open-design/app.env. Anything typed in this field is ignored.",
+      "min": 32,
+      "env_variable": "OPEN_DESIGN_API_TOKEN"
+    },
+    {
+      "type": "boolean",
+      "label": "Disable built-in authentication. Only when an authenticating reverse proxy or VPN already protects the app.",
+      "hint": "Without the token check anyone who can reach the app port or domain can use the API, including saved model keys.",
+      "default": false,
+      "env_variable": "OPEN_DESIGN_DISABLE_API_AUTH"
+    },
+    {
+      "type": "text",
+      "label": "Extra allowed browser origins (optional)",
+      "hint": "Comma-separated, e.g. http://homeserver:7456. Needed only when the app is opened through a hostname that is neither a RunTipi local domain nor an IP address.",
+      "required": false,
+      "env_variable": "OPEN_DESIGN_EXTRA_ORIGINS"
+    },
+    {
+      "type": "text",
+      "label": "Internal hosts allowed for BYOK model providers (optional)",
+      "hint": "Comma-separated host or host:port of self-hosted LLM endpoints, e.g. ollama:11434,192.168.1.10:8080",
+      "required": false,
+      "env_variable": "OD_ALLOWED_INTERNAL_HOSTS"
+    }
+  ],
+  "supported_architectures": ["arm64", "amd64"],
+  "created_at": 1798133437162,
+  "updated_at": 1798133437162,
+  "min_tipi_version": "4.5.0"
+}
