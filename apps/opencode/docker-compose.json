@@ -103,6 +103,11 @@
         {
           "hostPath": "${APP_DATA_DIR}/../emqx/data",
           "containerPath": "/workspace/home/emqx-data"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/../open-design/agent",
+          "containerPath": "/mnt/open-design",
+          "readOnly": true
         }
       ]
     }

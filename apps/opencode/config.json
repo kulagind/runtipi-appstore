@@ -6,7 +6,7 @@
   "dynamic_config": true,
   "id": "opencode",
   "description": "OpenCode - AI coding agent running as a headless server in a sandboxed container. Web UI and API on the app port; the agent can only touch the isolated workspace volume, never the host.",
-  "tipi_version": 3,
+  "tipi_version": 4,
   "version": "latest",
   "categories": [
     "ai",
@@ -49,6 +49,6 @@
     "amd64"
   ],
   "created_at": 1765000000000,
-  "updated_at": 1765000000000,
+  "updated_at": 1798140815520,
   "$schema": "../app-info-schema.json"
 }
