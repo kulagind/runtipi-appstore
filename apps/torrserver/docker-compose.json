@@ -1,0 +1,32 @@
+{
+  "$schema": "../dynamic-compose-schema.json",
+  "services": [
+    {
+      "name": "torrserver",
+      "image": "ghcr.io/yourok/torrserver:MatriX.153",
+      "isMain": true,
+      "internalPort": 8090,
+      "networkMode": "host",
+      "environment": {
+        "TZ": "${TZ}",
+        "TS_PORT": 8090,
+        "TS_CONF_PATH": "/opt/ts/config",
+        "TS_TORR_DIR": "/opt/ts/torrents"
+      },
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/torrserver/config",
+          "containerPath": "/opt/ts/config"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/torrserver/torrents",
+          "containerPath": "/opt/ts/torrents"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/torrserver/log",
+          "containerPath": "/opt/ts/log"
+        }
+      ]
+    }
+  ]
+}
