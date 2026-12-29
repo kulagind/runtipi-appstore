@@ -1,0 +1,17 @@
+services:
+  torrserver:
+    container_name: torrserver
+    image: ghcr.io/yourok/torrserver:MatriX.153
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - TZ=${TZ}
+      - TS_PORT=8090
+      - TS_CONF_PATH=/opt/ts/config
+      - TS_TORR_DIR=/opt/ts/torrents
+    volumes:
+      - ${APP_DATA_DIR}/torrserver/config:/opt/ts/config
+      - ${APP_DATA_DIR}/torrserver/torrents:/opt/ts/torrents
+      - ${APP_DATA_DIR}/torrserver/log:/opt/ts/log
+    labels:
+      runtipi.managed: true

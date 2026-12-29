@@ -1,0 +1,22 @@
+{
+  "$schema": "../app-info-schema.json",
+  "name": "TorrServer",
+  "port": 8090,
+  "available": true,
+  "exposable": false,
+  "no_gui": false,
+  "dynamic_config": true,
+  "id": "torrserver",
+  "tipi_version": 1,
+  "version": "MatriX.153",
+  "categories": ["media"],
+  "description": "Streams torrents over HTTP without downloading the whole file. Watch torrent movies from any device in your local network.",
+  "short_desc": "Stream torrents over HTTP.",
+  "author": "YouROK",
+  "source": "https://github.com/YouROK/TorrServer",
+  "website": "https://github.com/YouROK/TorrServer",
+  "form_fields": [],
+  "supported_architectures": ["arm64", "amd64"],
+  "created_at": 1798000000000,
+  "updated_at": 1798000000000
+}
