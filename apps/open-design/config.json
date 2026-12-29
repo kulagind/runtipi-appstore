@@ -7,7 +7,7 @@
   "dynamic_config": true,
   "id": "open-design",
   "version": "0.27.4",
-  "tipi_version": 1,
+  "tipi_version": 2,
   "categories": ["ai", "utilities"],
   "short_desc": "Collaborative AI design agent workspace",
   "description": "Open Design - Local-first, open-source collaborative AI design agent workspace. Create prototypes, websites, apps, dashboards, presentations, images and motion videos with AI agents. Self-hosted daemon with web UI.",
@@ -46,6 +46,6 @@
   ],
   "supported_architectures": ["arm64", "amd64"],
   "created_at": 1798133437162,
-  "updated_at": 1798133437162,
+  "updated_at": 1798140739641,
   "min_tipi_version": "4.5.0"
 }

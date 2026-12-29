@@ -10,11 +10,15 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+    depends_on:
+      - open-design-agent
     ports:
       - ${APP_PORT}:7456
     volumes:
       - ${APP_DATA_DIR}/data/od:/app/.od
       - ${APP_DATA_DIR}/data/tmp:/tmp
+      - ${APP_DATA_DIR}/agent/bin:/opt/opencode-bin:ro
+      - ${APP_DATA_DIR}/agent/opencode-home:/app/.od/sandbox/config/data/opencode
     environment:
       - TZ=${TZ}
       - OD_BIND_HOST=0.0.0.0
@@ -24,6 +28,78 @@ services:
       - OD_DISABLE_API_AUTH=${OPEN_DESIGN_DISABLE_API_AUTH}
       - OD_ALLOWED_ORIGINS=${APP_PROTOCOL}://${APP_DOMAIN:-localhost},https://${APP_LOCAL_DOMAIN:-localhost},${OPEN_DESIGN_EXTRA_ORIGINS}
       - OD_ALLOWED_INTERNAL_HOSTS=${OD_ALLOWED_INTERNAL_HOSTS}
+      - OD_DATA_DIR=/app/.od
+      - OD_SANDBOX_MODE=1
+      - OPENCODE_BIN=/opt/opencode-bin/opencode
+    networks:
+      - tipi_main_network
+    labels:
+      runtipi.managed: true
+  open-design-agent:
+    image: ghcr.io/anomalyco/opencode:2.6.7
+    container_name: open-design-agent
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |-
+        set -e
+        umask 022
+        mkdir -p /out/bin
+        if ! cmp -s /usr/local/bin/opencode /out/bin/opencode-real 2>/dev/null; then
+          cp /usr/local/bin/opencode /out/bin/.opencode-real.tmp
+          chmod 0755 /out/bin/.opencode-real.tmp
+          mv -f /out/bin/.opencode-real.tmp /out/bin/opencode-real
+        fi
+        cat > /out/bin/.opencode.tmp <<'WRAPPER'
+        real="${0%/*}/opencode-real"
+        if [ "$#" -eq 1 ] && [ "$1" = "--version" ]; then
+          v="$("$real" --version 2>/dev/null)"
+          printf '%s\n' "${v#opencode v}"
+          exit 0
+        fi
+        dir=""
+        args=()
+        while [ $# -gt 0 ]; do
+          case "$1" in
+            --dir) dir="$2"; shift 2 ;;
+            --variant) shift 2 ;;
+            --verbose) shift ;;
+            *) args+=("$1"); shift ;;
+          esac
+        done
+        if [ -n "$dir" ]; then
+          cd "$dir" || exit 1
+        fi
+        case "${args[0]:-}" in
+          run | models) args+=("--standalone") ;;
+        esac
+        exec "$real" "${args[@]}"
+        WRAPPER
+        chmod 0755 /out/bin/.opencode.tmp
+        if cmp -s /out/bin/.opencode.tmp /out/bin/opencode 2>/dev/null; then rm -f /out/bin/.opencode.tmp; else mv -f /out/bin/.opencode.tmp /out/bin/opencode; fi
+        mkdir -p /out/opencode-home
+        chmod 0777 /out/opencode-home
+        printf 'OPEN_DESIGN_TOKEN=%s\n' "$OD_API_TOKEN" > /out/.open-design.env.tmp
+        chmod 0644 /out/.open-design.env.tmp
+        mv -f /out/.open-design.env.tmp /out/open-design.env
+        while true; do
+          if [ -f /mnt/opencode-data/auth.json ] && ! cmp -s /mnt/opencode-data/auth.json /out/opencode-home/auth.json 2>/dev/null; then
+            cp /mnt/opencode-data/auth.json /out/opencode-home/.auth.json.tmp
+            chmod 0644 /out/opencode-home/.auth.json.tmp
+            mv -f /out/opencode-home/.auth.json.tmp /out/opencode-home/auth.json
+          fi
+          sleep 30
+        done
+    environment:
+      - OD_API_TOKEN=${OPEN_DESIGN_API_TOKEN}
+    volumes:
+      - ${APP_DATA_DIR}/agent:/out
+      - ${APP_DATA_DIR}/../opencode/data:/mnt/opencode-data:ro
     networks:
       - tipi_main_network
     labels:

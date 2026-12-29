@@ -5,6 +5,7 @@
       "image": "ghcr.io/nexu-io/od:0.27.4",
       "isMain": true,
       "internalPort": 7456,
+      "dependsOn": ["open-design-agent"],
       "environment": [
         {
           "key": "TZ",
@@ -37,6 +38,18 @@
         {
           "key": "OD_ALLOWED_INTERNAL_HOSTS",
           "value": "${OD_ALLOWED_INTERNAL_HOSTS}"
+        },
+        {
+          "key": "OD_DATA_DIR",
+          "value": "/app/.od"
+        },
+        {
+          "key": "OD_SANDBOX_MODE",
+          "value": "1"
+        },
+        {
+          "key": "OPENCODE_BIN",
+          "value": "/opt/opencode-bin/opencode"
         }
       ],
       "volumes": [
@@ -47,6 +60,43 @@
         {
           "hostPath": "${APP_DATA_DIR}/data/tmp",
           "containerPath": "/tmp"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/agent/bin",
+          "containerPath": "/opt/opencode-bin",
+          "readOnly": true
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/agent/opencode-home",
+          "containerPath": "/app/.od/sandbox/config/data/opencode"
+        }
+      ],
+      "readOnly": true,
+      "securityOpt": ["no-new-privileges:true"],
+      "capDrop": ["ALL"]
+    },
+    {
+      "name": "open-design-agent",
+      "image": "ghcr.io/anomalyco/opencode:2.6.7",
+      "entrypoint": ["/bin/sh", "-c"],
+      "command": [
+        "set -e\numask 022\n# Agent CLI for the daemon: the same OpenCode build (musl) as the OpenCode app in this store, so there is a single\n# OpenCode version on the box. Open Design 0.27.x drives the OpenCode 1.x CLI, so the daemon gets a small wrapper in\n# front of the binary. Both files are published atomically; the daemon never sees a half-written one.\nmkdir -p /out/bin\nif ! cmp -s /usr/local/bin/opencode /out/bin/opencode-real 2>/dev/null; then\n  cp /usr/local/bin/opencode /out/bin/.opencode-real.tmp\n  chmod 0755 /out/bin/.opencode-real.tmp\n  mv -f /out/bin/.opencode-real.tmp /out/bin/opencode-real\nfi\ncat > /out/bin/.opencode.tmp <<'WRAPPER'\n#!/bin/bash\n# Open Design 0.27.x drives the OpenCode 1.x CLI. This wrapper translates those calls for the 2.x CLI so that the\n# OpenCode app in this store and the agent inside Open Design stay on one OpenCode version.\n#   run --dir <project>   2.x has no --dir: change into the project first\n#   run --variant <v>     2.x takes variants as provider/model#variant\n#   models --verbose      2.x has no --verbose; Open Design also accepts the plain one-id-per-line list\n#   --version             2.x prints \"opencode v2.6.7\"; Open Design expects the bare number\n# Every command runs with --standalone, i.e. on a private server for this invocation: the default background service\n# would otherwise be started once with the environment of the first caller and reuse that for later runs, while Open\n# Design passes each run its own configuration through the environment.\nreal=\"$${0%/*}/opencode-real\"\nif [ \"$$#\" -eq 1 ] && [ \"$$1\" = \"--version\" ]; then\n  v=\"$$(\"$$real\" --version 2>/dev/null)\"\n  printf '%s\\n' \"$${v#opencode v}\"\n  exit 0\nfi\ndir=\"\"\nargs=()\nwhile [ $$# -gt 0 ]; do\n  case \"$$1\" in\n    --dir) dir=\"$$2\"; shift 2 ;;\n    --variant) shift 2 ;;\n    --verbose) shift ;;\n    *) args+=(\"$$1\"); shift ;;\n  esac\ndone\nif [ -n \"$$dir\" ]; then\n  cd \"$$dir\" || exit 1\nfi\ncase \"$${args[0]:-}\" in\n  run | models) args+=(\"--standalone\") ;;\nesac\nexec \"$$real\" \"$${args[@]}\"\nWRAPPER\nchmod 0755 /out/bin/.opencode.tmp\nif cmp -s /out/bin/.opencode.tmp /out/bin/opencode 2>/dev/null; then rm -f /out/bin/.opencode.tmp; else mv -f /out/bin/.opencode.tmp /out/bin/opencode; fi\n# OpenCode home inside Open Design (its sandbox XDG data dir), writable by the image user (uid 1001).\nmkdir -p /out/opencode-home\nchmod 0777 /out/opencode-home\n# Credentials for other apps that call this daemon; the OpenCode app's open-design skill reads this file.\nprintf 'OPEN_DESIGN_TOKEN=%s\\n' \"$$OD_API_TOKEN\" > /out/.open-design.env.tmp\nchmod 0644 /out/.open-design.env.tmp\nmv -f /out/.open-design.env.tmp /out/open-design.env\n# Keep the provider credentials of the OpenCode RunTipi app available to the agent; the source is read-only and copied only when it changes.\nwhile true; do\n  if [ -f /mnt/opencode-data/auth.json ] && ! cmp -s /mnt/opencode-data/auth.json /out/opencode-home/auth.json 2>/dev/null; then\n    cp /mnt/opencode-data/auth.json /out/opencode-home/.auth.json.tmp\n    chmod 0644 /out/opencode-home/.auth.json.tmp\n    mv -f /out/opencode-home/.auth.json.tmp /out/opencode-home/auth.json\n  fi\n  sleep 30\ndone\n"
+      ],
+      "environment": [
+        {
+          "key": "OD_API_TOKEN",
+          "value": "${OPEN_DESIGN_API_TOKEN}"
+        }
+      ],
+      "volumes": [
+        {
+          "hostPath": "${APP_DATA_DIR}/agent",
+          "containerPath": "/out"
+        },
+        {
+          "hostPath": "${APP_DATA_DIR}/../opencode/data",
+          "containerPath": "/mnt/opencode-data",
+          "readOnly": true
         }
       ],
       "readOnly": true,

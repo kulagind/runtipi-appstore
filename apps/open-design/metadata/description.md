@@ -19,12 +19,18 @@ API clients send `Authorization: Bearer <token>`. Prefer the local domain (HTTPS
 
 The daemon only accepts browser requests from origins it knows. Allowed out of the box: the RunTipi IP and port (`http://<ip>:<port>`), the RunTipi local domain (`https://open-design-<store>.<local domain>`), and `127.0.0.1`. Any other hostname goes into *Extra allowed browser origins*. Do not use `http://localhost` - that host is reserved by Open Design for sandboxed previews and its API calls are rejected.
 
-## AI agents
+## AI agent
 
-The image ships no agent CLI, so no coding agent shows up as available. Two ways to run AI:
+Open Design generates nothing itself: every run is executed by an agent CLI inside its container. This app ships OpenCode in a second container, `open-design-agent`: the official image pinned to **2.6.7**, the same build as the OpenCode app in this store, so there is one OpenCode version on the box. Open Design 0.27.x still speaks the OpenCode 1.x CLI (`run --dir`), so the daemon gets a small wrapper in front of the binary that translates those calls.
 
-- **BYOK chat.** Configure a provider (base URL, key, model) in the UI. It is streamed by the daemon itself and needs no CLI. Endpoints on your LAN or in the Docker network (Ollama, LiteLLM, ...) must be listed in *Internal hosts allowed for BYOK model providers*.
-- **Agent runs on project files.** These need a CLI such as `opencode` inside the container. Mount one through the app's *User config* `docker-compose.yml` override and point `OPENCODE_BIN` at it.
+- The wrapper and the binary are published to `agent/bin` and wired up through `OPENCODE_BIN`. Agent runs use Open Design's sandbox mode, so OpenCode keeps its state under `data/od/sandbox` and never writes elsewhere.
+- **Your OpenCode providers work out of the box.** If the OpenCode app (id `opencode`) is installed in the same app store, its `data/auth.json` is synced read-only into the agent's home every 30 seconds, so the agent *OpenCode* offers the same providers - currently `zai-coding-plan`.
+- **Other keys** (Kimi, OpenAI, ...) go into Open Design as BYOK: protocol, base URL, key and model, with the agent *OpenCode (BYOK)*.
+- Without a model the agent uses the provider's default. The agent needs outbound internet for the model API and the models.dev registry.
+
+## Calling Open Design from other apps
+
+Containers on the RunTipi network can drive it through its REST API: create a project (`POST /api/projects`), start a run (`POST /api/runs`), poll it (`GET /api/runs/<id>`), then fetch the files (`/api/projects/<id>/files`, `/api/projects/<id>/raw/<path>`). Send `Authorization: Bearer <token>`; the daemon listens on port 7456 under the service name `open-design`, and the token is published to `agent/open-design.env`. The OpenCode app in this store has an `open-design` skill built on exactly this.
 
 ## Limitations behind a reverse proxy
 
